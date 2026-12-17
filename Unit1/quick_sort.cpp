@@ -1,34 +1,32 @@
-//quick_sort
 
 #include <iostream>
 using namespace std;
 
-// Partition function
 int partition(int a[], int low, int high)
 {
-    int pivot = a[high];
-    int i = low - 1;
+    int pivot = a[low];
+    int i = low + 1;
+    int j = high;
 
-    for(int j = low; j < high; j++)
+    while(i <= j)
     {
-        if(a[j] < pivot)
-        {
+        while(i <= high && a[i] <= pivot)
             i++;
 
-            int temp = a[i];
-            a[i] = a[j];
-            a[j] = temp;
+        while(a[j] > pivot)
+            j--;
+
+        if(i < j)
+        {
+            swap(a[i], a[j]);
         }
     }
 
-    int temp = a[i + 1];
-    a[i + 1] = a[high];
-    a[high] = temp;
+    swap(a[low], a[j]);
 
-    return i + 1;
+    return j;
 }
 
-// Quick Sort function
 void quickSort(int a[], int low, int high)
 {
     if(low < high)
@@ -42,26 +40,22 @@ void quickSort(int a[], int low, int high)
 
 int main()
 {
-    int n, marks[100];
+    int n, a[100];
 
-    cout << "Enter number of students: ";
+    cout << "Enter number of elements: ";
     cin >> n;
 
-    cout << "Enter marks:\n";
+    cout << "Enter elements:\n";
 
     for(int i = 0; i < n; i++)
-    {
-        cin >> marks[i];
-    }
+        cin >> a[i];
 
-    quickSort(marks, 0, n - 1);
+    quickSort(a, 0, n - 1);
 
-    cout << "\nMarks in ascending order:\n";
+    cout << "Sorted array:\n";
 
     for(int i = 0; i < n; i++)
-    {
-        cout << marks[i] << " ";
-    }
+        cout << a[i] << " ";
 
     return 0;
 }
